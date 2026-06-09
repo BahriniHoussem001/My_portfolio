@@ -1,0 +1,857 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Houssem Bahrini | DevOps & Cloud Portfolio</title>
+  <meta name="description" content="Professional portfolio of Mohamed Houssem Bahrini, DevOps & Cloud Enthusiast and Software Engineering Student." />
+  <style>
+    :root {
+      --navy: #071526;
+      --ink: #101828;
+      --muted: #667085;
+      --line: #d9e2ec;
+      --soft: #f4f7fb;
+      --white: #ffffff;
+      --cyan: #27c4f4;
+      --blue: #2563eb;
+      --blue-dark: #123a75;
+      --shadow: 0 18px 45px rgba(7, 21, 38, 0.14);
+      --radius: 8px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(217, 226, 236, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 1px;
+      min-width: 190px;
+    }
+
+    .brand strong {
+      font-size: 0.98rem;
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #344054;
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 21, 38, 0.98) 0%, rgba(7, 21, 38, 0.88) 36%, rgba(7, 21, 38, 0.36) 70%, rgba(7, 21, 38, 0.1) 100%),
+        url("devops-cloud-hero.png") center right / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(7, 21, 38, 0), rgba(244, 247, 251, 1));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 72px 0 120px;
+      display: grid;
+      gap: 28px;
+      max-width: 1160px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #bdeeff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(2.4rem, 6vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero h2 {
+      margin: 0;
+      max-width: 790px;
+      font-size: clamp(1.05rem, 2.3vw, 1.55rem);
+      line-height: 1.35;
+      color: #d9f5ff;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0;
+      color: #d7e3ef;
+      font-size: 1.04rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn.primary {
+      color: var(--navy);
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .btn.secondary {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    main { background: var(--soft); }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      display: grid;
+      gap: 10px;
+      max-width: 800px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading span {
+      color: var(--blue);
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      line-height: 1.1;
+      color: var(--navy);
+      letter-spacing: 0;
+    }
+
+    .section-heading p, .about-copy p, .journey p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .about-copy {
+      padding: 30px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .metric-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric:last-child { border-bottom: 0; }
+
+    .metric strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1.45rem;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .focus-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 28px rgba(7, 21, 38, 0.08);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: #e9f8ff;
+      border: 1px solid #b9ecff;
+      display: grid;
+      place-items: center;
+      color: var(--blue-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+    }
+
+    .focus-card h3, .project h3, .contact-card h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.08rem;
+      line-height: 1.28;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef6ff;
+      border: 1px solid #d5eaff;
+      color: #1d4e89;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .skill-group {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(7, 21, 38, 0.07);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .skill-group ul, .project ul, .education ul, .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .skill-group li, .project li, .education li, .contact-list li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .skill-group li::before, .project li::before, .education li::before, .contact-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: var(--cyan);
+    }
+
+    .projects-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 0.42fr 0.58fr;
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .project-visual {
+      min-height: 360px;
+      background: linear-gradient(145deg, #071526, #123a75 54%, #27c4f4);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual::before {
+      content: "";
+      position: absolute;
+      inset: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+    }
+
+    .project-visual strong, .project-visual span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-visual strong {
+      font-size: 1.65rem;
+      line-height: 1.1;
+      max-width: 280px;
+    }
+
+    .project-visual span {
+      color: #d9f5ff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .visual-diagram {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: grid;
+      gap: 14px;
+      margin: 22px 0;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 30px rgba(39, 196, 244, 0.08);
+    }
+
+    .diagram-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-node {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(217, 245, 255, 0.24);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .diagram-node.accent {
+      background: rgba(39, 196, 244, 0.22);
+      border-color: rgba(39, 196, 244, 0.55);
+      color: #d9f5ff;
+    }
+
+    .diagram-flow {
+      flex: 1;
+      min-width: 26px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(217, 245, 255, 0.25), rgba(39, 196, 244, 0.95));
+      position: relative;
+    }
+
+    .diagram-flow::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid rgba(39, 196, 244, 0.95);
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+
+    .project-body {
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .project p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .project-block {
+      display: grid;
+      gap: 9px;
+    }
+
+    .project-block h4 {
+      margin: 0;
+      color: var(--blue-dark);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .journey, .education, .contact-card {
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .journey {
+      display: grid;
+      gap: 18px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 0.28fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-actions {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-actions p {
+      margin: 0;
+      color: #d7e3ef;
+    }
+
+    .footer {
+      background: var(--navy);
+      color: #c9d7e5;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .nav { align-items: flex-start; padding: 14px 0; flex-direction: column; }
+      .nav-links { flex-wrap: wrap; gap: 12px; }
+      .about-grid, .project, .split, .contact-grid { grid-template-columns: 1fr; }
+      .focus-grid, .skills-layout { grid-template-columns: repeat(2, 1fr); }
+      .hero::before { background: linear-gradient(90deg, rgba(7, 21, 38, 0.98), rgba(7, 21, 38, 0.74)), url("devops-cloud-hero.png") center right / cover no-repeat; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { min-height: 720px; }
+      .hero-inner { padding-top: 56px; }
+      section { padding: 58px 0; }
+      .focus-grid, .skills-layout { grid-template-columns: 1fr; }
+      .project-visual { min-height: 260px; }
+      .actions .btn { width: 100%; }
+      .about-copy, .journey, .education, .contact-card, .project-body { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Portfolio home">
+        <strong>Mohamed Houssem Bahrini</strong>
+        <span>DevOps & Cloud Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Software Engineering Student</span>
+      <h1>Mohamed Houssem Bahrini</h1>
+      <h2>DevOps & Cloud Enthusiast | Software Engineering Student | Backend & Full-Stack Developer</h2>
+      <p>I am a software engineering student passionate about DevOps, cloud services, containerization, and building scalable applications. I enjoy working on modern software architectures, deploying applications, and improving development workflows using tools such as Docker, cloud platforms, CI/CD, and backend technologies.</p>
+      <div class="actions" aria-label="Portfolio actions">
+        <a class="btn primary" href="#projects">View My Projects</a>
+        <a class="btn secondary" href="Mohamed-Houssem-Bahrini-CV.pdf">Download CV</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/houssem-bahrini/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn secondary" href="https://github.com/BahriniHoussem001/" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <div class="section-inner about-grid">
+        <div>
+          <div class="section-heading">
+            <span>About Me</span>
+            <h2>Building a path toward DevOps, cloud, and production-ready software.</h2>
+          </div>
+          <div class="about-copy panel">
+            <p>I am a software engineering student with a strong interest in DevOps, cloud computing, and modern software deployment practices. Through my academic and personal projects, I have worked on building web applications, backend APIs, microservices architectures, and containerized environments using Docker and Docker Compose.</p>
+            <p>My main goal is to grow as a DevOps and Cloud Engineer by improving my skills in application deployment, CI/CD pipelines, infrastructure management, cloud services, and scalable system design.</p>
+            <p>I also have experience in full-stack development, which helps me better understand the complete software lifecycle, from development to deployment and monitoring.</p>
+          </div>
+        </div>
+        <aside class="panel metric-grid" aria-label="Portfolio highlights">
+          <div class="metric"><strong>DevOps</strong><span>Docker, Docker Compose, CI/CD basics, deployment workflows</span></div>
+          <div class="metric"><strong>Cloud</strong><span>AWS EC2, Google Cloud Platform, hosting, virtual machines</span></div>
+          <div class="metric"><strong>Architecture</strong><span>Microservices, RabbitMQ, REST APIs, Clean Architecture</span></div>
+          <div class="metric"><strong>Full-Stack</strong><span>ASP.NET Core, Spring Boot, Angular, React.js, databases</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span>Main Focus Areas</span>
+          <h2>Technical priorities centered on DevOps and Cloud Services.</h2>
+          <p>Full-stack development remains an important skill, but my main direction is designing, containerizing, deploying, and improving modern applications.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div class="icon-box">OPS</div>
+            <h3>DevOps & Deployment</h3>
+            <div class="tag-list"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">CI/CD basics</span><span class="tag">GitHub Actions</span><span class="tag">Application deployment</span><span class="tag">Environment configuration</span><span class="tag">Troubleshooting</span></div>
+          </article>
+          <article class="focus-card">
+            <div class="icon-box">CLD</div>
+            <h3>Cloud Services</h3>
+            <div class="tag-list"><span class="tag">AWS EC2</span><span class="tag">Google Cloud Platform</span><span class="tag">Cloud deployment</span><span class="tag">Virtual machines</span><span class="tag">Hosting applications</span><span class="tag">Basic infrastructure</span></div>
+          </article>
+          <article class="focus-card">
+            <div class="icon-box">API</div>
+            <h3>Microservices & Architecture</h3>
+            <div class="tag-list"><span class="tag">Microservices</span><span class="tag">Event-driven architecture</span><span class="tag">RabbitMQ</span><span class="tag">REST APIs</span><span class="tag">Service communication</span><span class="tag">Clean Architecture</span></div>
+          </article>
+          <article class="focus-card">
+            <div class="icon-box">DEV</div>
+            <h3>Backend & Full-Stack Development</h3>
+            <div class="tag-list"><span class="tag">ASP.NET Core</span><span class="tag">Spring Boot</span><span class="tag">Node.js</span><span class="tag">Angular</span><span class="tag">React.js</span><span class="tag">SQL & NoSQL</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span>Skills</span>
+          <h2>Organized around deployment, architecture, backend, and full-stack delivery.</h2>
+        </div>
+        <div class="skills-layout">
+          <div class="skill-group"><h3>DevOps & Cloud</h3><ul><li>Docker</li><li>Docker Compose</li><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>AWS EC2</li><li>Google Cloud Platform</li><li>Linux basics</li><li>CI/CD basics</li><li>Kubernetes basics</li><li>Cloud deployment</li></ul></div>
+          <div class="skill-group"><h3>Architecture & Backend</h3><ul><li>Microservices Architecture</li><li>Event-Driven Architecture</li><li>RabbitMQ</li><li>REST APIs</li><li>Clean Architecture</li><li>ASP.NET Core Web API</li><li>Spring Boot</li><li>Node.js / Express.js</li></ul></div>
+          <div class="skill-group"><h3>Databases & Frontend</h3><ul><li>MySQL</li><li>SQL Server</li><li>MongoDB</li><li>Entity Framework Core</li><li>JPA / Hibernate</li><li>Angular</li><li>React.js</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></div>
+          <div class="skill-group"><h3>Tools</h3><ul><li>VS Code</li><li>Visual Studio</li><li>IntelliJ IDEA</li><li>Postman</li><li>Docker Desktop</li><li>Swagger</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-inner">
+        <div class="section-heading">
+          <span>Projects</span>
+          <h2>Projects presented through a DevOps, Cloud, architecture, and deployment lens.</h2>
+        </div>
+        <div class="projects-list">
+          <article class="project">
+            <div class="project-visual">
+              <span>Microservices Banking</span>
+              <div class="visual-diagram" aria-label="STB Everywhere architecture illustration">
+                <div class="diagram-row"><div class="diagram-node accent">Client</div><div class="diagram-flow"></div><div class="diagram-node">API Gateway</div><div class="diagram-flow"></div><div class="diagram-node accent">Banking Services</div></div>
+                <div class="diagram-row"><div class="diagram-node">RabbitMQ</div><div class="diagram-flow"></div><div class="diagram-node">Docker</div><div class="diagram-flow"></div><div class="diagram-node">SQL Server</div></div>
+              </div>
+              <strong>STB Everywhere</strong>
+            </div>
+            <div class="project-body">
+              <h3>STB Everywhere</h3>
+              <p>STB Everywhere is a banking web application developed as my final-year project. The goal was to modernize an online banking system by moving from a monolithic architecture to a microservices-based architecture.</p>
+              <div class="project-block"><h4>DevOps & Architecture Highlight</h4><p>This project allowed me to work with microservices, Docker containerization, RabbitMQ-based communication, and clean separation between services.</p></div>
+              <div class="project-block"><h4>Technologies</h4><div class="tag-list"><span class="tag">ASP.NET Core Web API</span><span class="tag">Clean Architecture</span><span class="tag">Microservices</span><span class="tag">RabbitMQ</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">SQL Server</span><span class="tag">Entity Framework Core</span></div></div>
+              <div class="project-block"><h4>Key Features</h4><ul><li>Online bank account creation</li><li>Client management and agency selection</li><li>Digital identity verification</li><li>Asynchronous communication between services</li><li>Containerized deployment environment</li></ul></div>
+              <div class="project-block"><h4>What I Learned</h4><ul><li>How to design a microservices architecture</li><li>How services communicate asynchronously using RabbitMQ</li><li>How Docker helps package and run services consistently</li><li>How to separate responsibilities between services</li></ul></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-visual">
+              <span>Cloud Deployment</span>
+              <div class="visual-diagram" aria-label="Supplier application deployment illustration">
+                <div class="diagram-row"><div class="diagram-node accent">Angular</div><div class="diagram-flow"></div><div class="diagram-node">Spring Boot</div><div class="diagram-flow"></div><div class="diagram-node accent">MySQL</div></div>
+                <div class="diagram-row"><div class="diagram-node">Docker Compose</div><div class="diagram-flow"></div><div class="diagram-node">GCP VM</div><div class="diagram-flow"></div><div class="diagram-node">Cloud Hosting</div></div>
+              </div>
+              <strong>Supplier & Purchase Management</strong>
+            </div>
+            <div class="project-body">
+              <h3>Supplier & Purchase Management Application</h3>
+              <p>A full-stack web application for managing suppliers, purchase orders, purchase lines, and purchase history.</p>
+              <div class="project-block"><h4>DevOps & Cloud Highlight</h4><p>The application was containerized using Docker and Docker Compose, then deployed on Google Cloud Platform, which helped me practice cloud deployment and application hosting.</p></div>
+              <div class="project-block"><h4>Technologies</h4><div class="tag-list"><span class="tag">Angular</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Google Cloud Platform</span><span class="tag">REST API</span></div></div>
+              <div class="project-block"><h4>Key Features</h4><ul><li>Supplier management</li><li>Purchase order management</li><li>Purchase history tracking</li><li>Supplier evaluation</li><li>Supplier comparison by product</li><li>Cloud deployment on GCP</li></ul></div>
+              <div class="project-block"><h4>What I Learned</h4><ul><li>How to containerize a full-stack application</li><li>How frontend, backend, and database services communicate</li><li>How to deploy an application on a cloud platform</li><li>How to structure a Spring Boot and Angular project</li></ul></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-visual">
+              <span>DevOps CI/CD Platform</span>
+              <div class="visual-diagram" aria-label="CloudOps API DevOps pipeline illustration">
+                <div class="diagram-row"><div class="diagram-node accent">Client</div><div class="diagram-flow"></div><div class="diagram-node">Gateway</div><div class="diagram-flow"></div><div class="diagram-node accent">Provider Services</div></div>
+                <div class="diagram-row"><div class="diagram-node">Jenkins</div><div class="diagram-flow"></div><div class="diagram-node">SonarQube</div><div class="diagram-flow"></div><div class="diagram-node">Trivy</div></div>
+                <div class="diagram-row"><div class="diagram-node">ArgoCD</div><div class="diagram-flow"></div><div class="diagram-node">Prometheus</div><div class="diagram-flow"></div><div class="diagram-node">Grafana</div></div>
+              </div>
+              <strong>CloudOps API</strong>
+            </div>
+            <div class="project-body">
+              <h3>CloudOps API</h3>
+              <p>CloudOps API is a microservices-based application designed to help clients request different services from service providers. The platform connects customers with providers through backend services, API endpoints, and service-oriented workflows.</p>
+              <div class="project-block"><h4>DevOps, CI/CD & Cloud Highlight</h4><p>This project focuses on integrating DevOps practices into a microservices application: CI/CD automation with Jenkins, code quality analysis with SonarQube, container security scanning with Trivy, GitOps-style deployment with ArgoCD, and monitoring with Prometheus and Grafana. The goal is to understand how modern applications are not only developed, but also tested, secured, deployed, observed, and improved continuously.</p></div>
+              <div class="project-block"><h4>Technologies</h4><div class="tag-list"><span class="tag">ASP.NET Core Web API</span><span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">ArgoCD</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Health checks</span><span class="tag">Cloud deployment basics</span></div></div>
+              <div class="project-block"><h4>Key Features</h4><ul><li>Client service request workflow</li><li>Provider service management</li><li>Microservices-oriented backend structure</li><li>API health check and endpoint testing</li><li>CI/CD pipeline integration with Jenkins</li><li>Code quality checks using SonarQube</li><li>Container vulnerability scanning using Trivy</li><li>GitOps deployment workflow using ArgoCD</li><li>Monitoring and dashboards with Prometheus and Grafana</li></ul></div>
+              <div class="project-block"><h4>What I Learned</h4><ul><li>How to connect DevOps tools to a microservices application</li><li>How Jenkins can automate build, test, and deployment workflows</li><li>How SonarQube improves code quality and maintainability</li><li>How Trivy helps identify container image vulnerabilities</li><li>How ArgoCD supports GitOps-based deployment</li><li>How Prometheus and Grafana are used for monitoring, metrics, and observability</li></ul></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-visual">
+              <span>Machine Learning</span>
+              <div class="visual-diagram" aria-label="Smart AML machine learning workflow illustration">
+                <div class="diagram-row"><div class="diagram-node accent">Transactions</div><div class="diagram-flow"></div><div class="diagram-node">Preprocessing</div><div class="diagram-flow"></div><div class="diagram-node accent">Model</div></div>
+                <div class="diagram-row"><div class="diagram-node">Classification</div><div class="diagram-flow"></div><div class="diagram-node">Metrics</div><div class="diagram-flow"></div><div class="diagram-node">AML Alerts</div></div>
+              </div>
+              <strong>Smart AML</strong>
+            </div>
+            <div class="project-body">
+              <h3>Smart AML</h3>
+              <p>A machine learning project for detecting suspicious financial transactions related to anti-money laundering.</p>
+              <div class="project-block"><h4>Technical Highlight</h4><p>This project shows my ability to work with data, preprocessing, classification models, and performance evaluation.</p></div>
+              <div class="project-block"><h4>Technologies</h4><div class="tag-list"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Machine Learning</span><span class="tag">Data preprocessing</span><span class="tag">Classification models</span></div></div>
+              <div class="project-block"><h4>Key Features</h4><ul><li>Financial transaction analysis</li><li>Suspicious transaction classification</li><li>Model training and evaluation</li><li>Performance metrics analysis</li></ul></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-visual">
+              <span>ASP.NET MVC</span>
+              <div class="visual-diagram" aria-label="Compis Meal MVC workflow illustration">
+                <div class="diagram-row"><div class="diagram-node accent">Users</div><div class="diagram-flow"></div><div class="diagram-node">MVC App</div><div class="diagram-flow"></div><div class="diagram-node accent">SQL Server</div></div>
+                <div class="diagram-row"><div class="diagram-node">Menus</div><div class="diagram-flow"></div><div class="diagram-node">Reservations</div><div class="diagram-flow"></div><div class="diagram-node">Admin</div></div>
+              </div>
+              <strong>Compis Meal</strong>
+            </div>
+            <div class="project-body">
+              <h3>Compis Meal</h3>
+              <p>An ASP.NET Core MVC web application for managing meals, menus, reservations, and users in a university residence.</p>
+              <div class="project-block"><h4>Technologies</h4><div class="tag-list"><span class="tag">ASP.NET Core MVC</span><span class="tag">Entity Framework Core</span><span class="tag">SQL Server</span><span class="tag">Bootstrap</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span></div></div>
+              <div class="project-block"><h4>Key Features</h4><ul><li>Meal and menu management</li><li>Reservation management</li><li>User management</li><li>Database integration</li><li>Responsive interface</li></ul></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-inner split">
+        <div class="journey">
+          <div class="section-heading"><span>Learning Journey</span><h2>From development to deployment.</h2></div>
+          <p>During my software engineering journey, I started by building web and backend applications, then gradually became more interested in DevOps and cloud deployment. Working with Docker, Docker Compose, microservices, and cloud platforms helped me understand that software engineering is not only about writing code, but also about deploying, scaling, maintaining, and securing applications.</p>
+          <p>My current learning path focuses on becoming stronger in DevOps practices, cloud services, CI/CD pipelines, container orchestration, and production-ready application deployment.</p>
+        </div>
+        <div class="education">
+          <div class="section-heading"><span>Education</span><h2>Software Engineering Student</h2></div>
+          <h3>Bachelor's Degree in Business Computing / Applied Computer Science for Management</h3>
+          <ul><li>Software development</li><li>Databases</li><li>Web development</li><li>Cloud computing basics</li><li>DevOps basics</li><li>Software architecture</li><li>Project management</li></ul>
+        </div>
+      </div>
+    </section>
+
+<section id="contact">
+      <div class="section-inner contact-grid">
+        <div class="contact-card">
+          <div class="section-heading"><span>Contact</span><h2>Open to DevOps, Cloud, backend, and full-stack opportunities.</h2></div>
+          <ul class="contact-list">
+            <li>Email: <a href="mailto:houssembahrini22@gmail.com">houssembahrini22@gmail.com</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/houssem-bahrini/" target="_blank" rel="noreferrer">linkedin.com/in/houssem-bahrini</a></li>
+            <li>GitHub: <a href="https://github.com/BahriniHoussem001/" target="_blank" rel="noreferrer">github.com/BahriniHoussem001</a></li>
+            <li>Location: Tunisia</li>
+          </ul>
+        </div>
+        <div class="contact-actions">
+          <p>Ready to discuss internships, junior roles, technical projects, or collaboration opportunities.</p>
+          <a class="btn primary" href="mailto:houssembahrini22@gmail.com">Contact Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="section-inner">© 2026 Mohamed Houssem Bahrini. DevOps & Cloud Portfolio.</div>
+  </footer>
+</body>
+</html>
+
+
